@@ -9,7 +9,7 @@
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232f6bff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z%22/%3E%3Cpath d=%22M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z%22/%3E%3C/svg%3E">
 <title>Biblioteca de aprendizaje</title>
 <style>
 :root{
@@ -36,19 +36,32 @@ button{font:inherit;color:inherit}
 .lcard label{display:block;font-size:.85em;font-weight:600;margin:12px 0 4px}
 .lcard input[type=text],.lcard input[type=email],.lcard input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 .lcard .rem{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.9em}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.9em}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;justify-content:center;padding:10px;margin-top:18px;font-weight:600}
 #lmsg{min-height:1.4em;margin-top:10px;font-size:.88em;color:var(--bad)}
 #lmsg.busy{color:var(--muted)}
 /* ---------- app ---------- */
 header.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-.topin{max-width:1180px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:10px 16px}
+.topin{max-width:1680px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:10px 16px}
 .brand{font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
 .search{flex:1;position:relative}
 .search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:.95em}
-.search::before{content:"🔎";position:absolute;left:12px;top:7px;font-size:.85em;opacity:.7}
-.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px 1fr;gap:24px;padding:20px 16px 80px}
+.search .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}
+/* iconos SVG de la interfaz (trazo, heredan el color del texto) */
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn .i{width:1.1em;height:1.1em}
+nav.side a .i{color:var(--muted)} nav.side a.on .i,nav.side a:hover .i{color:var(--accent)}
+.brand{display:inline-flex;align-items:center;gap:8px} .brand .i{color:var(--accent);width:1.35em;height:1.35em}
+.lcard h1{display:flex;align-items:center;gap:8px} .lcard h1 .i{color:var(--accent)}
+.card .ic .i{width:1.7rem;height:1.7rem;stroke-width:1.8}
+h1 .i{color:var(--accent);margin-right:4px}
+.chip .i{width:1em;height:1em;vertical-align:-.15em;color:var(--muted);margin-right:2px}
+.ok-t{color:var(--ok);font-weight:600} .bad-t{color:var(--bad);font-weight:600}
+.layout{max-width:1680px;margin:0 auto;display:grid;grid-template-columns:210px 1fr;gap:22px;padding:18px 16px 80px}
+/* modo lectura: esconde el menú y la ficha usa todo el ancho */
+body.wide .layout{grid-template-columns:1fr}
+body.wide nav.side{display:none}
 nav.side{position:sticky;top:70px;align-self:start;font-size:.92em}
 nav.side a{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
 nav.side a:hover{background:var(--accent-soft)}
@@ -66,6 +79,12 @@ h3{font-size:1.1rem;margin:22px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
 .chip{font-size:.8em;border:1px solid var(--line);background:var(--panel);padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--ink)}
 a.chip:hover{border-color:var(--accent)}
+.tkhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tklink{font-size:.78em;color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
+.tklink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.tklink.off{border:0;opacity:.7}
+.tkq{margin:-4px 0 14px 18px;font-size:.88em;color:var(--muted)}
+.tkq li{margin:2px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);position:relative}
 a.card:hover{border-color:var(--accent)}
@@ -128,9 +147,41 @@ blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--line);colo
 .diagram .lbl{fill:var(--muted);font-size:11.5px}
 .red{cursor:help}
 /* tooltips de glosario y estatus */
-.gl,.st{border-bottom:1.5px dotted var(--accent);cursor:help;position:relative}
+.gl,.st{border-bottom:1.5px dotted var(--accent);cursor:pointer}
 .st{border-bottom-color:var(--new);white-space:nowrap}
-.gl:hover::after,.gl:focus::after,.st:hover::after,.st:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:4;width:max-content;max-width:280px;white-space:normal;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:400;line-height:1.4;padding:7px 10px;border-radius:7px;box-shadow:var(--shadow)}
+.gl:hover,.st:hover{background:var(--accent-soft);border-radius:3px}
+[data-tip]:not(.gl):not(.st){cursor:help}
+a[data-tip],button[data-tip],label[data-tip],.chip[data-tip]{cursor:pointer}
+/* globito único, se acomoda para no salirse de la pantalla */
+#tip{position:fixed;z-index:30;max-width:300px;background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1.45;padding:7px 10px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;margin-bottom:1px}
+#tip small{display:block;opacity:.75;margin-top:3px}
+/* panel lateral (offcanvas): se lee al lado sin salir de la página */
+#panel{position:fixed;inset:0 0 0 auto;margin:0;height:100vh;max-height:none;width:min(680px,48vw);border:0;border-left:1px solid var(--line);padding:0;background:var(--panel);color:var(--ink);box-shadow:-10px 0 30px rgba(20,30,60,.18);z-index:20;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s ease}
+#panel[open]{transform:none}
+#panel:not([open]){display:none}
+@media (max-width:900px){#panel{width:100vw}}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.ph .pt{flex:1;font-weight:700;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .btn{padding:4px 10px}
+.pb{overflow:auto;padding:16px 20px 40px;flex:1}
+.pb h1{font-size:1.4rem}
+.pb figure img{cursor:zoom-in}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.stbadge{display:inline-block;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;font-size:.85em}
+#backTo{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(20,30,60,.25)}
+/* visor de imágenes */
+#zoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+#zoom::backdrop{background:rgba(8,12,20,.9)}
+#zoom .zin{width:100%;height:100%;display:flex;flex-direction:column}
+#zoom .zbar{display:flex;align-items:center;gap:8px;padding:8px 14px;color:#fff;font-size:.9em}
+#zoom .zbar span{flex:1;opacity:.85}
+#zoom .zbar button{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+#zoom .zimg{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:0 14px 14px}
+#zoom .zimg img{max-width:100%;max-height:100%;border-radius:6px;cursor:zoom-in;background:#fff}
+#zoom.full .zimg{align-items:flex-start;justify-content:flex-start}
+#zoom.full .zimg img{max-width:none;max-height:none;cursor:zoom-out}
 /* quiz */
 .quiz{margin-top:22px;border-top:1px solid var(--line);padding-top:8px}
 .q{margin:14px 0}
@@ -160,9 +211,6 @@ dl.gloss dd{margin:0}
 .tl{border-left:2px solid var(--line);margin-left:8px;padding-left:18px}
 .tl .d{font-weight:700;margin:18px 0 6px;position:relative}
 .tl .d::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--new)}
-#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;cursor:zoom-out}
-#zoom img{max-width:100%;max-height:100%;border-radius:6px}
-#zoom.on{display:flex}
 footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 </style>
 </head>
@@ -170,7 +218,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 
 <section id="login">
   <form class="lcard" id="lform" autocomplete="on">
-    <h1>📚 Biblioteca de aprendizaje</h1>
+    <h1><i data-ic="book"></i>Biblioteca de aprendizaje</h1>
     <p>Contenido privado. Entra con tu usuario o correo y tu PIN.</p>
     <label for="lemail">Usuario o correo</label>
     <input id="lemail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
@@ -184,22 +232,87 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 
 <div id="app" class="hidden">
   <header class="top"><div class="topin">
-    <a class="brand" href="#/">📚 <span id="brandTitle"></span></a>
-    <div class="search"><input id="q" type="search" placeholder="Buscar pantallas, estatus, botones…  ( / )" aria-label="Buscar"></div>
-    <button class="btn" id="themeBtn" type="button" title="Claro / Oscuro">🌓</button>
-    <button class="btn" id="logoutBtn" type="button" title="Salir y olvidar la clave en este navegador">Salir</button>
+    <a class="brand" href="#/"><i data-ic="book"></i><span id="brandTitle"></span></a>
+    <div class="search"><span class="sic"><i data-ic="search"></i></span><input id="q" type="search" placeholder="Buscar pantallas, estatus, botones o # de ticket…  ( / )" aria-label="Buscar"></div>
+    <button class="btn" id="wideBtn" type="button" data-tip="<b>Modo lectura</b>Esconde el menú de la izquierda para que la ficha y las capturas usen todo el ancho. Atajo: tecla M." aria-label="Modo lectura"><i data-ic="wide"></i></button>
+    <button class="btn" id="themeBtn" type="button" data-tip="Cambia entre modo claro y oscuro." aria-label="Claro / Oscuro"><i data-ic="theme"></i></button>
+    <button class="btn" id="logoutBtn" type="button" data-tip="Cierra la biblioteca y olvida el PIN en este navegador."><i data-ic="logout"></i>Salir</button>
   </div></header>
   <div class="layout">
     <nav class="side" id="side"></nav>
     <main id="main"></main>
   </div>
 </div>
-<div id="zoom" role="dialog" aria-label="Captura ampliada"><img alt=""></div>
+<dialog id="panel" aria-label="Vista rápida">
+  <div class="ph">
+    <button class="btn" id="pBack" type="button" data-tip="Vuelve a lo que veías antes en este panel." aria-label="Atrás"><i data-ic="back"></i></button>
+    <span class="pt" id="pTitle"></span>
+    <a class="btn" id="pOpen" href="#/" data-tip="Abre esto como página principal (deja de ser vista rápida).">Abrir aquí <i data-ic="ext"></i></a>
+    <button class="btn" id="pClose" type="button" data-tip="Cierra el panel (Esc). Sigues donde ibas leyendo." aria-label="Cerrar"><i data-ic="x"></i></button>
+  </div>
+  <div class="pb" id="pBody"></div>
+</dialog>
+<dialog id="zoom" aria-label="Captura ampliada">
+  <div class="zin">
+    <div class="zbar"><span id="zCap"></span>
+      <button type="button" id="zPrev" data-tip="Captura anterior (tecla ←)" aria-label="Anterior"><i data-ic="chevl"></i></button>
+      <button type="button" id="zFull" data-tip="Tamaño real / ajustar a la pantalla (clic en la imagen)"><i data-ic="zoom"></i> Tamaño real</button>
+      <button type="button" id="zNext" data-tip="Captura siguiente (tecla →)" aria-label="Siguiente"><i data-ic="chevr"></i></button>
+      <button type="button" id="zClose" data-tip="Cerrar (Esc)" aria-label="Cerrar"><i data-ic="x"></i></button></div>
+    <div class="zimg"><img alt="" id="zImg"></div>
+  </div>
+</dialog>
+<div id="tip" role="tooltip" aria-live="polite"></div>
+<button type="button" id="backTo" class="btn hidden" data-tip="Vuelve al punto de la ficha donde ibas leyendo."><i data-ic="up"></i> Volver a donde iba</button>
 
 <script>
 (function () {
   'use strict';
-  var KEY_STORE = 'cpa2lib-key', DONE = 'cpa2lib-done', QUIZ = 'cpa2lib-quiz', THEME = 'cpa2lib-theme';
+  // Iconos SVG de trazo (estilo Lucide), en línea: no dependen de fuentes ni archivos externos
+  var IC = {
+    book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    wide: '<path d="M18 8l4 4-4 4"/><path d="M6 8l-4 4 4 4"/><path d="M2 12h20"/>',
+    theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    chevl: '<path d="m15 18-6-6 6-6"/>', chevr: '<path d="m9 18 6-6-6-6"/>',
+    ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    zoom: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>',
+    up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    status: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+    bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/>',
+    ticket: '<path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/>',
+    home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    glossary: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7"/><path d="M9 11h5"/>',
+    news: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/>',
+    done: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/>',
+    play: '<path d="m6 3 14 9-14 9z"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    wrong: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    // estantes
+    empezar: '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+    entrar: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
+    pedidos: '<path d="m7.5 4.3 9 5.2"/><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/>',
+    arte: '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2"/>',
+    decoracion: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    terminacion: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="M14.5 14.5 20 20"/><path d="M8.1 8.1 12 12"/>',
+    salida: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    reportes: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    referencia: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'
+  };
+  function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || IC.referencia) + '</svg>'; }
+  function shIc(sh) { return ic(IC[sh.id] ? sh.id : 'referencia'); }
+  [].forEach.call(document.querySelectorAll('i[data-ic]'), function (el) { el.outerHTML = ic(el.getAttribute('data-ic')); });
+  var KEY_STORE = 'cpa2lib-key', DONE = 'cpa2lib-done', QUIZ = 'cpa2lib-quiz', THEME = 'cpa2lib-theme', WIDE = 'cpa2lib-wide', POS_KEY = 'cpa2lib-pos';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -269,14 +382,148 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     $('#brandTitle').textContent = DATA.title; document.title = DATA.title;
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
     $('#lpass').value = '';
-    window.addEventListener('hashchange', route);
-    var qt; $('#q').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { location.hash = v.trim() ? '#/buscar/' + encodeURIComponent(v.trim()) : '#/'; }, 180); });
+    window.addEventListener('hashchange', function () { closePanel(); route(); });
+    var qt; $('#q').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { FRESH = true; location.hash = v.trim() ? '#/buscar/' + encodeURIComponent(v.trim()) : '#/'; }, 180); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); }
-      if (e.key === 'Escape') $('#zoom').classList.remove('on');
+      var typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+      if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); }
+      if ((e.key === 'm' || e.key === 'M') && !typing && !e.ctrlKey && !e.metaKey) toggleWide();
+      if (e.key === 'Escape' && !$('#zoom').open && $('#panel').open) closePanel();
+      if ($('#zoom').open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); zoomStep(e.key === 'ArrowLeft' ? -1 : 1); }
     });
-    $('#zoom').onclick = function () { this.classList.remove('on'); };
+    initTip(); initPanel(); initZoom(); initScroll();
+    try { if (localStorage.getItem(WIDE) === '1') document.body.classList.add('wide'); } catch (e) {}
+    $('#wideBtn').onclick = toggleWide;
     route();
+  }
+
+  // ---------- modo lectura (todo el ancho) ----------
+  function toggleWide() {
+    var on = document.body.classList.toggle('wide');
+    try { localStorage.setItem(WIDE, on ? '1' : '0'); } catch (e) {}
+  }
+
+  // ---------- globitos al pasar el mouse (data-tip, puede llevar <b>/<small>) ----------
+  function initTip() {
+    var tip = $('#tip'), cur = null;
+    function show(el, ev) {
+      cur = el; tip.innerHTML = el.getAttribute('data-tip'); tip.classList.add('on');
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = innerWidth;
+      if (ev && ev.clientX && r.height > 120) r = { left: ev.clientX - 10, width: 20, top: ev.clientY - 10, bottom: ev.clientY + 14 }; // capturas grandes: junto al mouse
+      var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+      var y = r.bottom + 8; if (y + h > innerHeight - 8) y = r.top - h - 8;
+      tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
+    }
+    function hide() { cur = null; tip.classList.remove('on'); }
+    document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el && el !== cur) show(el, e); else if (!el && cur) hide(); });
+    document.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) show(el); });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('scroll', hide, true);
+    document.addEventListener('click', hide, true);
+  }
+
+  // ---------- panel lateral (vista rápida): fichas, estatus, términos y tickets sin salir de la página ----------
+  var PSTACK = [];
+  function initPanel() {
+    $('#pClose').onclick = closePanel;
+    $('#pBack').onclick = function () { PSTACK.pop(); var it = PSTACK[PSTACK.length - 1]; if (it) fillPanel(it); };
+    // Links dentro de lo que lees (cuerpo de la ficha, el panel, el detalle del mapa) o marcados con data-pv → panel
+    document.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var t = e.target.closest && e.target.closest('[data-pv], .gl, .st, a[href^="#/f/"]'); if (!t || t.hasAttribute('data-go')) return;
+      var it = null, pv = t.getAttribute('data-pv');
+      if (pv) { var i = pv.indexOf(':'); it = { k: pv.slice(0, i), v: pv.slice(i + 1) }; }
+      else if (t.classList.contains('gl')) it = { k: 'g', v: t.getAttribute('data-term') };
+      else if (t.classList.contains('st')) it = { k: 's', v: t.textContent.trim() };
+      else if (t.closest('#body, #pBody')) it = { k: 'f', v: (t.getAttribute('href') || t.getAttribute('xlink:href') || '').replace('#/f/', '') };
+      if (!it || !it.v) return;
+      e.preventDefault(); e.stopPropagation(); openPanel(it);
+    }, true);
+  }
+  function openPanel(it) {
+    var top = PSTACK[PSTACK.length - 1];
+    if (!top || top.k !== it.k || top.v !== it.v) PSTACK.push(it);
+    fillPanel(it);
+    var p = $('#panel'); if (!p.open) p.show();
+  }
+  function closePanel() { var p = $('#panel'); if (p.open) p.close(); PSTACK = []; }
+  function fillPanel(it) {
+    var r = panelContent(it); if (!r) return;
+    $('#pTitle').textContent = r.title; $('#pOpen').href = r.open; $('#pBack').style.visibility = PSTACK.length > 1 ? 'visible' : 'hidden';
+    var b = $('#pBody'); b.innerHTML = r.html; b.scrollTop = 0;
+    if (r.enhance) enhance($('.pfb', b) || b, r.slug);
+  }
+  function fichaLinks(list) { return list.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '">' + esc(F[o].title) + '</a>'; }).join(' · '); }
+  function panelContent(it) {
+    if (it.k === 'f') {
+      var f = F[it.v]; if (!f) return null;
+      return { title: f.title, open: '#/f/' + f.slug, slug: f.slug, enhance: true,
+        html: '<p class="muted" style="margin-top:0">' + esc(SH[f.shelf].title) + ' · ' + f.time + ' min</p><h1>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="pfb">' + f.html + '</div>' +
+          (f.quiz.length ? '<p class="box simple"><a href="#/f/' + f.slug + '" data-go>' + ic('target') + ' Hacer el quiz de esta ficha (' + f.quiz.length + ' preguntas) ' + ic('chevr') + '</a></p>' : '') };
+    }
+    if (it.k === 's') {
+      var s = DATA.statuses.filter(function (x) { return x.code === it.v; })[0]; if (!s) return null;
+      var re = new RegExp('(^|[^\\d])' + s.code + '([^\\d]|$)'), where = ORDER.filter(function (o) { return re.test(F[o].text) && o !== s.ficha; });
+      return { title: s.code + ' – ' + s.name, open: '#/mapa/' + s.code,
+        html: '<h1><span class="stbadge" style="background:' + esc(s.color) + '">' + s.code + '</span> ' + esc(s.name) + '</h1>' +
+          '<div class="box simple"><div class="box-h">' + ic('bulb') + ' Qué es</div><p>Es un estatus de la fase <b>' + esc(s.phaseTitle) + '</b>.' + (s.note ? ' ' + esc(s.note) : '') + '</p><p class="muted">Dilo siempre con número y nombre: “' + s.code + ' - ' + esc(s.name) + '”.</p></div>' +
+          (s.ficha ? '<p>' + ic('book') + ' Se explica en: ' + fichaLinks([s.ficha]) + '</p>' : '') +
+          (where.length ? '<p>' + ic('eye') + ' Aparece en: ' + fichaLinks(where.slice(0, 10)) + '</p>' : '') +
+          '<p><a href="#/mapa/' + s.code + '">' + ic('map') + ' Verlo en el mapa con los demás estatus</a></p>' };
+    }
+    if (it.k === 'g') {
+      var g = DATA.glossary.filter(function (x) { return x.term === it.v; })[0]; if (!g) return null;
+      var nt = norm(g.term), seen = ORDER.filter(function (o) { return o !== g.ficha && norm(F[o].text).indexOf(nt) >= 0; });
+      return { title: g.term, open: '#/glosario',
+        html: '<h1>' + esc(g.term) + '</h1><div class="box simple"><div class="box-h">' + ic('bulb') + ' Qué significa</div><p>' + esc(g.def) + '</p></div>' +
+          (g.ficha ? '<p>' + ic('book') + ' Se explica en: ' + fichaLinks([g.ficha]) + '</p>' : '') +
+          (seen.length ? '<p>' + ic('eye') + ' Sale también en: ' + fichaLinks(seen.slice(0, 10)) + '</p>' : '') };
+    }
+    if (it.k === 't') return { title: 'Ticket #' + it.v, open: '#/buscar/' + encodeURIComponent(it.v), html: ticketHtml(it.v) };
+    return null;
+  }
+
+  // ---------- visor de capturas (grande, con anterior/siguiente) ----------
+  var ZLIST = [], ZI = 0;
+  function initZoom() {
+    var z = $('#zoom');
+    $('#zClose').onclick = function () { z.close(); };
+    $('#zPrev').onclick = function () { zoomStep(-1); };
+    $('#zNext').onclick = function () { zoomStep(1); };
+    $('#zFull').onclick = $('#zImg').onclick = function (e) { e.stopPropagation(); z.classList.toggle('full'); };
+    $('.zimg', z).onclick = function (e) { if (e.target === this) z.close(); }; // clic fuera de la imagen = cerrar
+    z.addEventListener('close', function () { z.classList.remove('full'); });
+  }
+  function zoomOpen(el) {
+    var box = el.closest('#pBody') || el.closest('article') || document;
+    ZLIST = $$('figure img[src]', box); ZI = Math.max(0, ZLIST.indexOf(el)); zoomShow();
+    var z = $('#zoom'); if (!z.open) z.showModal();
+  }
+  function zoomStep(d) { if (ZLIST.length < 2) return; ZI = (ZI + d + ZLIST.length) % ZLIST.length; $('#zoom').classList.remove('full'); zoomShow(); }
+  function zoomShow() {
+    var el = ZLIST[ZI]; if (!el) return;
+    $('#zImg').src = el.src; $('#zImg').alt = el.alt;
+    $('#zCap').textContent = (ZLIST.length > 1 ? (ZI + 1) + ' de ' + ZLIST.length + ' · ' : '') + (el.alt || '');
+    $('#zPrev').style.visibility = $('#zNext').style.visibility = ZLIST.length > 1 ? 'visible' : 'hidden';
+  }
+
+  // ---------- recordar dónde ibas leyendo (botón Atrás vuelve al mismo punto) ----------
+  var FRESH = false, POS = {};
+  function initScroll() {
+    try { POS = JSON.parse(sessionStorage.getItem(POS_KEY) || '{}'); } catch (e) {}
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var t; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { POS[location.hash || '#/'] = scrollY; try { sessionStorage.setItem(POS_KEY, JSON.stringify(POS)); } catch (e) {} }, 120); });
+    document.addEventListener('click', function (e) { // clic en un link interno = página nueva, arriba
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && !e.defaultPrevented) FRESH = true;
+    });
+  }
+  function restoreScroll() {
+    var y = FRESH ? 0 : (POS[location.hash || '#/'] || 0); FRESH = false;
+    window.scrollTo(0, y); if (!y) return;
+    // las capturas cargan después y el navegador corre la página: se corrige mientras cargan, salvo que ya te hayas movido
+    var h0 = location.hash, moved = false, mark = function () { moved = true; };
+    ['wheel', 'keydown', 'touchstart', 'mousedown'].forEach(function (ev) { addEventListener(ev, mark, { once: true, passive: true }); });
+    [120, 350, 800, 1500].forEach(function (ms) { setTimeout(function () { if (!moved && location.hash === h0 && Math.abs(scrollY - y) > 4) window.scrollTo(0, y); }, ms); });
   }
   var done = function () { return store(DONE); };
   function shelfFichas(id) { return ORDER.filter(function (s) { return F[s].shelf === id; }); }
@@ -285,17 +532,17 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 
   function side(active) {
     var d = done();
-    var h = '<a href="#/" class="' + (active === 'home' ? 'on' : '') + '">🏠 Inicio</a>' +
-      '<a href="#/mapa" class="' + (active === 'mapa' ? 'on' : '') + '">🗺️ Mapa de estatus</a>' +
-      '<a href="#/glosario" class="' + (active === 'glosario' ? 'on' : '') + '">📖 Glosario</a>' +
-      '<a href="#/novedades" class="' + (active === 'novedades' ? 'on' : '') + '">🆕 Novedades</a><div class="sep"></div>';
+    var h = '<a href="#/" class="' + (active === 'home' ? 'on' : '') + '">' + ic('home') + ' Inicio</a>' +
+      '<a href="#/mapa" class="' + (active === 'mapa' ? 'on' : '') + '">' + ic('map') + ' Mapa de estatus</a>' +
+      '<a href="#/glosario" class="' + (active === 'glosario' ? 'on' : '') + '">' + ic('glossary') + ' Glosario</a>' +
+      '<a href="#/novedades" class="' + (active === 'novedades' ? 'on' : '') + '">' + ic('news') + ' Novedades</a><div class="sep"></div>';
     DATA.shelves.forEach(function (s) {
       var p = pct(shelfFichas(s.id));
-      h += '<a href="#/estante/' + s.id + '" class="' + (active === s.id ? 'on' : '') + '">' + s.icon + ' ' + esc(s.title) + '<span class="cnt">' + p.n + '/' + p.t + '</span></a>';
+      h += '<a href="#/estante/' + s.id + '" class="' + (active === s.id ? 'on' : '') + '" data-tip="<b>' + esc(s.title) + '</b>' + esc(s.desc) + '<small>' + p.n + ' de ' + p.t + ' fichas marcadas como entendidas</small>">' + shIc(s) + ' ' + esc(s.title) + '<span class="cnt">' + p.n + '/' + p.t + '</span></a>';
     });
     $('#side').innerHTML = h;
   }
-  function render(active, html) { side(active); $('#main').innerHTML = html; window.scrollTo(0, 0); }
+  function render(active, html) { side(active); $('#main').innerHTML = html; $('#backTo').classList.add('hidden'); restoreScroll(); }
 
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')), p = h.split('/');
@@ -321,21 +568,21 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     var next = ORDER.filter(function (s) { return !d[s]; })[0];
     var h = '<div class="hero"><h1>' + esc(DATA.title) + '</h1><p class="muted">' + esc(DATA.subtitle) + '</p>' +
       '<b>Tu avance:</b> ' + all.n + ' de ' + all.t + ' fichas (' + all.p + '%)' + bar(all.p) +
-      (next ? '<a class="next" href="#/f/' + next + '">▶ <span>Sigue aquí: <b>' + esc(F[next].title) + '</b><br><small class="muted">' + esc(SH[F[next].shelf].title) + ' · ' + F[next].time + ' min</small></span></a>'
-            : '<p class="next">🎉 ¡Completaste todas las fichas! Repasa las <a href="#/novedades">novedades</a>.</p>') + '</div>';
+      (next ? '<a class="next" href="#/f/' + next + '">' + ic('play') + ' <span>Sigue aquí: <b>' + esc(F[next].title) + '</b><br><small class="muted">' + esc(SH[F[next].shelf].title) + ' · ' + F[next].time + ' min</small></span></a>'
+            : '<p class="next">' + ic('done') + ' ¡Completaste todas las fichas! Repasa las <a href="#/novedades">novedades</a>.</p>') + '</div>';
     h += '<h2>Estantes</h2><div class="grid">';
     DATA.shelves.forEach(function (s) {
       var p = pct(shelfFichas(s.id));
-      h += '<a class="card" href="#/estante/' + s.id + '" style="border-top:4px solid ' + s.color + '"><div class="ic">' + s.icon + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' + bar(p.p) + '<small class="muted">' + p.n + ' de ' + p.t + ' fichas</small></a>';
+      h += '<a class="card" href="#/estante/' + s.id + '" style="border-top:4px solid ' + s.color + '"><div class="ic" style="color:' + s.color + '">' + shIc(s) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' + bar(p.p) + '<small class="muted">' + p.n + ' de ' + p.t + ' fichas</small></a>';
     });
     h += '</div><h2>Herramientas</h2><div class="grid">' +
-      '<a class="card" href="#/mapa"><div class="ic">🗺️</div><h3>Mapa de estatus</h3><p>Los ' + DATA.statuses.length + ' estatus por fase. Clic en uno para ver qué es y dónde se explica.</p></a>' +
-      '<a class="card" href="#/glosario"><div class="ic">📖</div><h3>Glosario</h3><p>' + DATA.glossary.length + ' términos. También aparecen subrayados dentro de las fichas: pasa el mouse.</p></a>' +
-      '<a class="card" href="#/novedades"><div class="ic">🆕</div><h3>Novedades</h3><p>Lo que se fue aprendiendo en cada ticket, por fecha.</p></a></div>';
+      '<a class="card" href="#/mapa"><div class="ic">' + ic('map') + '</div><h3>Mapa de estatus</h3><p>Los ' + DATA.statuses.length + ' estatus por fase. Clic en uno para ver qué es y dónde se explica.</p></a>' +
+      '<a class="card" href="#/glosario"><div class="ic">' + ic('glossary') + '</div><h3>Glosario</h3><p>' + DATA.glossary.length + ' términos. También aparecen subrayados dentro de las fichas: pasa el mouse.</p></a>' +
+      '<a class="card" href="#/novedades"><div class="ic">' + ic('news') + '</div><h3>Novedades</h3><p>Lo que se fue aprendiendo en cada ticket, por fecha.</p></a></div>';
     var news = allNews().slice(0, 5);
     if (news.length) {
       h += '<h2>Últimas novedades</h2><div class="list">';
-      news.forEach(function (n) { h += '<a class="row" href="#/f/' + n.slug + '"><span class="n">🆕</span><span>' + n.text + '<p>' + fmtDate(n.date) + ' · ' + esc(F[n.slug].title) + '</p></span></a>'; });
+      news.forEach(function (n) { h += '<a class="row" href="#/f/' + n.slug + '"><span class="n">' + ic('news') + '</span><span>' + n.text + '<p>' + fmtDate(n.date) + ' · ' + esc(F[n.slug].title) + '</p></span></a>'; });
       h += '</div>';
     }
     h += '<footer>Actualizada: ' + new Date(DATA.builtAt).toLocaleString('es') + ' · ' + esc(DATA.footer || '') + '</footer>';
@@ -344,24 +591,25 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 
   function fichaRow(s, i, extra) {
     var f = F[s], ok = done()[s];
-    return '<a class="row' + (ok ? ' ok' : '') + '" href="#/f/' + s + '"><span class="n">' + (ok ? '✓' : (i + 1)) + '</span><span><b>' + esc(f.title) + '</b> <small class="muted">· ' + f.time + ' min</small><p>' + (extra || esc(f.summary)) + '</p></span></a>';
+    return '<a class="row' + (ok ? ' ok' : '') + '" href="#/f/' + s + '"><span class="n">' + (ok ? ic('check') : (i + 1)) + '</span><span><b>' + esc(f.title) + '</b> <small class="muted">· ' + f.time + ' min</small><p>' + (extra || esc(f.summary)) + '</p></span></a>';
   }
   function viewShelf(id) {
     var s = SH[id], list = shelfFichas(id), p = pct(list);
-    var h = '<div class="crumbs"><a href="#/">Inicio</a> › ' + esc(s.title) + '</div><h1>' + s.icon + ' ' + esc(s.title) + '</h1><p class="muted">' + esc(s.desc) + '</p>' + bar(p.p) + '<small class="muted">' + p.n + ' de ' + p.t + ' fichas</small><div class="list" style="margin-top:16px">';
+    var h = '<div class="crumbs"><a href="#/">Inicio</a> › ' + esc(s.title) + '</div><h1>' + shIc(s) + ' ' + esc(s.title) + '</h1><p class="muted">' + esc(s.desc) + '</p>' + bar(p.p) + '<small class="muted">' + p.n + ' de ' + p.t + ' fichas</small><div class="list" style="margin-top:16px">';
     list.forEach(function (sl, i) { h += fichaRow(sl, i); });
     render(id, h + '</div>');
   }
 
   function viewFicha(slug) {
     var f = F[slug], s = SH[f.shelf], i = ORDER.indexOf(slug), d = done();
-    var chips = '<span class="chip">⏱ ' + f.time + ' min</span><span class="chip">🗓 Actualizada ' + fmtDate(f.updated) + '</span>';
-    if (f.go) chips += '<a class="chip" href="' + esc(f.go) + '" target="_blank" rel="noopener">🔗 Abrir en TEST</a>';
-    f.tickets.forEach(function (t) { chips += '<span class="chip">🎫 Ticket #' + esc(t) + '</span>'; });
+    var chips = '<span class="chip" data-tip="Lo que tarda leerla con calma.">' + ic('clock') + ' ' + f.time + ' min</span><span class="chip" data-tip="Última vez que se le agregó algo nuevo.">' + ic('cal') + ' Actualizada ' + fmtDate(f.updated) + '</span>';
+    if (f.go) chips += '<a class="chip" href="' + esc(f.go) + '" target="_blank" rel="noopener" data-tip="<b>Abrir en TEST</b>Abre la pantalla real en TEST (cpaplus-sb1) en otra pestaña. Ahí se puede practicar.">' + ic('link') + ' Abrir en TEST</a>';
+    if (f.quiz.length) chips += '<button type="button" class="chip" id="toQuiz" data-tip="Baja a las preguntas de repaso. Luego un botón te regresa a donde ibas.">' + ic('target') + ' Quiz · ' + f.quiz.length + '</button>';
+    f.tickets.forEach(function (t) { chips += '<a class="chip" href="#/buscar/' + encodeURIComponent(t) + '" data-pv="t:' + esc(t) + '" data-tip="<b>Ticket #' + esc(t) + '</b>Lo aprendido en ese ticket y el link a su ticket-context, en un panel al lado.">' + ic('ticket') + ' Ticket #' + esc(t) + '</a>'; });
     var h = '<div class="crumbs"><a href="#/">Inicio</a> › <a href="#/estante/' + s.id + '">' + esc(s.title) + '</a></div><article><h1>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="chips">' + chips + '</div><div id="body">' + f.html + '</div>';
     if (f.quiz.length) {
       var best = store(QUIZ)[slug];
-      h += '<div class="quiz"><h2>🎯 Pon a prueba lo aprendido</h2>' + (best ? '<p class="muted">Tu mejor resultado: ' + best.s + ' de ' + best.t + '</p>' : '');
+      h += '<div class="quiz"><h2>' + ic('target') + ' Pon a prueba lo aprendido</h2>' + (best ? '<p class="muted">Tu mejor resultado: ' + best.s + ' de ' + best.t + '</p>' : '');
       f.quiz.forEach(function (q, qi) {
         h += '<div class="q" data-q="' + qi + '"><div class="qq">' + (qi + 1) + '. ' + q.q + '</div>';
         q.opts.forEach(function (o, oi) { h += '<button type="button" class="opt" data-o="' + oi + '">' + o + '</button>'; });
@@ -369,9 +617,9 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
       });
       h += '<p class="score" id="score"></p></div>';
     }
-    h += '<label class="learned"><input type="checkbox" id="learned"' + (d[slug] ? ' checked' : '') + '> ✅ Ya lo entendí</label></article>';
+    h += '<label class="learned" data-tip="Márcalo cuando la entiendas: llena tu barra de avance. Si aciertas todo el quiz se marca solo."><input type="checkbox" id="learned"' + (d[slug] ? ' checked' : '') + '> Ya lo entendí</label></article>';
     var prev = ORDER[i - 1], next = ORDER[i + 1];
-    h += '<div class="pager">' + (prev ? '<a class="btn" href="#/f/' + prev + '">← ' + esc(F[prev].title) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/f/' + next + '">' + esc(F[next].title) + ' →</a>' : '') + '</div>';
+    h += '<div class="pager">' + (prev ? '<a class="btn" href="#/f/' + prev + '">' + ic('chevl') + ' ' + esc(F[prev].title) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/f/' + next + '">' + esc(F[next].title) + ' ' + ic('chevr') + '</a>' : '') + '</div>';
     var rel = ORDER.filter(function (o) { return o !== slug; }).map(function (o) { return { o: o, n: F[o].tags.filter(function (t) { return f.tags.indexOf(t) >= 0; }).length }; })
       .filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
     if (rel.length) { h += '<h3>Relacionadas</h3><div class="list">'; rel.forEach(function (r) { h += fichaRow(r.o, ORDER.indexOf(r.o)); }); h += '</div>'; }
@@ -379,6 +627,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     enhance($('#body'), slug);
     $('#learned').onchange = function () { var dd = done(); dd[slug] = this.checked; store(DONE, dd); side(f.shelf); };
     bindQuiz(f, slug);
+    var tq = $('#toQuiz'); if (tq) tq.onclick = function () { var y0 = scrollY; $('.quiz').scrollIntoView({ behavior: 'smooth' }); backTo(y0); };
   }
 
   function bindQuiz(f, slug) {
@@ -390,9 +639,9 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
           var o = +b.dataset.o; answered++; if (o === q.ok) right++;
           $$('button.opt', box).forEach(function (x, xi) { x.disabled = true; if (xi === q.ok) x.classList.add('right'); });
           if (o !== q.ok) b.classList.add('wrong');
-          var w = $('.why', box); w.innerHTML = (o === q.ok ? '✅ ¡Correcto!' : '❌ No es esa.') + (q.why ? ' ' + q.why : ''); w.classList.remove('hidden');
+          var w = $('.why', box); w.innerHTML = (o === q.ok ? '<span class="ok-t">' + ic('check') + ' ¡Correcto!</span>' : '<span class="bad-t">' + ic('wrong') + ' No es esa.</span>') + (q.why ? ' ' + q.why : ''); w.classList.remove('hidden');
           if (answered === f.quiz.length) {
-            $('#score').textContent = 'Resultado: ' + right + ' de ' + f.quiz.length + (right === f.quiz.length ? ' 🎉' : ' — repasa la ficha y vuelve a intentarlo.');
+            $('#score').textContent = 'Resultado: ' + right + ' de ' + f.quiz.length + (right === f.quiz.length ? ' ¡Perfecto!' : ' — repasa la ficha y vuelve a intentarlo.');
             var qs = store(QUIZ); if (!qs[slug] || right > qs[slug].s) { qs[slug] = { s: right, t: f.quiz.length }; store(QUIZ, qs); }
             if (right === f.quiz.length && !$('#learned').checked) { $('#learned').checked = true; $('#learned').onchange(); }
           }
@@ -407,11 +656,23 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     try {
       if (!imgCache[id]) imgCache[id] = URL.createObjectURL(new Blob([await open(await bytes('data/b/' + id + '.bin'))], { type: 'image/png' }));
       el.src = imgCache[id];
-      el.onclick = function () { var z = $('#zoom'); $('img', z).src = el.src; z.classList.add('on'); };
-    } catch (e) { el.alt = '⚠️ No se pudo abrir la imagen'; }
+      el.onclick = function () { zoomOpen(el); };
+      el.setAttribute('data-tip', 'Clic para verla en grande · ← → para pasar entre capturas');
+    } catch (e) { el.alt = 'No se pudo abrir la imagen'; }
   }
+  var BOXTIP = {
+    simple: 'La idea explicada sin palabras técnicas.',
+    ojo: 'Algo que confunde o suele salir mal. Léelo antes de probar.',
+    new: 'Algo aprendido en un ticket reciente.',
+    danger: 'Este paso cambia datos: en TEST se hace y se revierte; en STAGING va a la prueba manual.',
+    ok: 'Solo mirar: no cambia nada, se puede hacer sin miedo.',
+    dom: 'La misma idea, contada como a un amigo.'
+  };
   function enhance(rootEl, slug) {
     $$('img[data-src]', rootEl).forEach(img);
+    $$('.box', rootEl).forEach(function (b) { var k = Object.keys(BOXTIP).filter(function (x) { return b.classList.contains(x); })[0], h = $('.box-h', b); if (k && h) h.setAttribute('data-tip', BOXTIP[k]); });
+    $$('.reto summary', rootEl).forEach(function (s) { s.setAttribute('data-tip', 'Ejercicio corto para practicar. Ábrelo cuando quieras.'); });
+    $$('a[href^="#/f/"]', rootEl).forEach(function (a) { var o = (a.getAttribute('href') || '').replace('#/f/', ''); if (F[o] && !a.hasAttribute('data-go')) a.setAttribute('data-tip', '<b>' + esc(F[o].title) + '</b>' + esc(F[o].summary) + '<small>Clic: se abre al lado, sin salir de aquí</small>'); });
     var used = {};
     var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
       return n.parentElement.closest('a,code,h1,h2,h3,h4,th,.gl,.st,svg,button,summary,.box-h') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
@@ -424,11 +685,14 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
         var span = null;
         if (m[1] && !used[m[1]]) {
           var g = GL.filter(function (x) { return x.term === m[1]; })[0];
-          if (g && g.ficha !== slug) { used[m[1]] = 1; span = document.createElement('span'); span.className = 'gl'; span.setAttribute('data-tip', g.def); span.tabIndex = 0; span.textContent = m[1]; }
+          if (g && g.ficha !== slug) {
+            used[m[1]] = 1; span = document.createElement('span'); span.className = 'gl'; span.tabIndex = 0; span.textContent = m[1];
+            span.setAttribute('data-term', g.term);
+            span.setAttribute('data-tip', '<b>' + esc(g.term) + '</b>' + esc(g.def) + '<small>Clic: ver más al lado, sin salir</small>');
+          }
         } else if (m[2] && ST[m[2]]) {
-          var s = ST[m[2]]; span = document.createElement('span'); span.className = 'st'; span.tabIndex = 0;
-          span.setAttribute('data-tip', s.code + ' – ' + s.name + ' · ' + s.phaseTitle + (s.note ? ' · ' + s.note : '')); span.textContent = m[2];
-          span.onclick = function () { location.hash = '#/mapa/' + s.code; };
+          var s = ST[m[2]]; span = document.createElement('span'); span.className = 'st'; span.tabIndex = 0; span.textContent = m[2];
+          span.setAttribute('data-tip', '<b>' + s.code + ' – ' + esc(s.name) + '</b>Fase: ' + esc(s.phaseTitle) + (s.note ? '. ' + esc(s.note) : '') + '<small>Clic: ver más al lado, sin salir</small>');
         }
         if (!span) continue;
         frag = frag || document.createDocumentFragment();
@@ -438,8 +702,62 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     });
   }
 
+  function ticketLink(n) {
+    var p = (DATA.ticketCtx || {})[n];
+    return p && DATA.ticketRepo ? DATA.ticketRepo + p.split('/').map(encodeURIComponent).join('/') : '';
+  }
+
+  // Búsqueda por número de ticket: fichas del ticket, lo aprendido y link discreto a su ticket-context.md
+  function viewTicket(n) { render('', ticketHtml(n)); }
+  function ticketHtml(n) {
+    var link = ticketLink(n);
+    var own = DATA.fichas.filter(function (f) { return f.tickets.indexOf(n) >= 0; });
+    function find(X, from) { // el número completo, no dentro de otro número (ej. una orden SO-99…)
+      for (var at = X.indexOf(n, from); at >= 0; at = X.indexOf(n, at + 1))
+        if (!/\d/.test(X.charAt(at - 1) || '') && !/\d/.test(X.charAt(at + n.length) || '')) return at;
+      return -1;
+    }
+    var also = DATA.fichas.filter(function (f) { return own.indexOf(f) < 0 && find(f.text, 0) >= 0; });
+    function quotes(f) { // las viñetas / párrafos / filas de la ficha que citan este ticket, completos
+      var out = [], re = /<(li|p|td)>([\s\S]*?)<\/\1>/g, m;
+      while ((m = re.exec(f.html)) && out.length < 6) {
+        var t = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        if (find(t, 0) < 0 || /^[\d,\s#]+$/.test(t)) continue;
+        if (t.length > 320) t = t.slice(0, 317) + '…';
+        // t sale del HTML ya escapado de la ficha (sin etiquetas): no se re-escapa
+        out.push(t.replace(new RegExp('(^|\\D)(' + n + ')(?!\\d)', 'g'), '$1<mark>$2</mark>'));
+      }
+      if (!out.length) f.news.forEach(function (x) { // novedades: las que citan el ticket, o todas si la ficha es solo de él
+        var t = x.text.replace(/<[^>]+>/g, '');
+        if (out.length < 3 && (find(t, 0) >= 0 || f.tickets.length === 1)) out.push(ic('news') + ' ' + esc(fmtDate(x.date)) + ' · ' + t);
+      });
+      return out.length ? '<ul class="tkq">' + out.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '';
+    }
+    function block(list) {
+      var h = '<div class="list">';
+      list.forEach(function (f) { h += fichaRow(f.slug, ORDER.indexOf(f.slug), esc(f.summary)) + quotes(f); });
+      return h + '</div>';
+    }
+    var h = '<div class="tkhead"><h1>' + ic('ticket') + ' Ticket #' + esc(n) + '</h1>' +
+      (link ? '<a class="tklink" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="Abre el ticket-context.md en el repo privado de GitHub (sin VPN; requiere tu sesión de GitHub)">' + ic('file') + ' ticket-context.md ' + ic('ext') + '</a>'
+            : '<span class="tklink off" title="No hay ticket-context.md de este ticket subido a GitHub">sin ticket-context en GitHub</span>') + '</div>';
+    if (own.length) h += '<h2>Lo que se aprendió en este ticket</h2>' + block(own);
+    if (also.length) h += '<h2>También lo mencionan</h2>' + block(also);
+    if (!own.length && !also.length) h += '<p class="muted">Este ticket todavía no tiene ficha en la biblioteca: solo entran los tickets de CPA 2.0 que terminan en Passed.' +
+      (link ? ' Abre su <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">ticket-context.md</a> para ver todo el caso: qué pide, cómo funciona y qué se probó.' : '') + '</p>';
+    return h;
+  }
+
+  // botón flotante "volver a donde iba" (tras saltar al quiz)
+  function backTo(y0) {
+    var b = $('#backTo'); b.classList.remove('hidden');
+    b.onclick = function () { window.scrollTo({ top: y0, behavior: 'smooth' }); b.classList.add('hidden'); };
+  }
+
   function viewSearch(q) {
     if ($('#q').value.trim() !== q) $('#q').value = q;
+    var tn = (q.trim().match(/^(?:ticket\s*)?#?\s*(\d{4,6})$/i) || [])[1];
+    if (tn) return viewTicket(tn);
     var toks = norm(q).split(/\s+/).filter(Boolean);
     var res = DATA.fichas.map(function (f) {
       var T = norm(f.title), G = norm(f.tags.join(' ')), S = norm(f.summary), X = norm(f.text), sc = 0;
@@ -460,8 +778,8 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     }
     var h = '<h1>Resultados para “' + esc(q) + '”</h1>';
     if (!res.length && !sts.length && !gls.length) h += '<p class="muted">No encontré nada. Prueba con el nombre de la pantalla (ej. "Profile"), un estatus (ej. "1500") o un botón (ej. "Save").</p>';
-    if (sts.length) { h += '<h2>Estatus</h2><div class="chips">'; sts.slice(0, 20).forEach(function (s) { h += '<a class="chip" href="#/mapa/' + s.code + '"><b>' + s.code + '</b> ' + esc(s.name) + '</a>'; }); h += '</div>'; }
-    if (gls.length) { h += '<h2>Glosario</h2><dl class="gloss">'; gls.forEach(function (g) { h += '<dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + (g.ficha ? ' <a href="#/f/' + g.ficha + '">Ver ficha →</a>' : '') + '</dd>'; }); h += '</dl>'; }
+    if (sts.length) { h += '<h2>Estatus</h2><div class="chips">'; sts.slice(0, 20).forEach(function (s) { h += '<a class="chip" href="#/mapa/' + s.code + '" data-pv="s:' + s.code + '"><b>' + s.code + '</b> ' + esc(s.name) + '</a>'; }); h += '</div>'; }
+    if (gls.length) { h += '<h2>Glosario</h2><dl class="gloss">'; gls.forEach(function (g) { h += '<dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + (g.ficha ? ' <a href="#/f/' + g.ficha + '" data-pv="f:' + g.ficha + '">Ver ficha ' + ic('chevr') + '</a>' : '') + '</dd>'; }); h += '</dl>'; }
     if (res.length) { h += '<h2>Fichas (' + res.length + ')</h2><div class="list">'; res.forEach(function (r) { h += fichaRow(r.f.slug, ORDER.indexOf(r.f.slug), snip(r.f)); }); h += '</div>'; }
     render('', h);
   }
@@ -469,7 +787,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
   function viewMap(code) {
     var phases = [];
     DATA.statuses.forEach(function (s) { var p = phases.filter(function (x) { return x.id === s.phase; })[0]; if (!p) phases.push(p = { id: s.phase, title: s.phaseTitle, color: s.color, list: [] }); p.list.push(s); });
-    var h = '<h1>🗺️ Mapa de estatus</h1><p class="muted">Siempre se dicen con número y nombre. Clic en un estatus para ver qué es y en qué fichas aparece.</p><div id="stDetail"></div><div class="phases">';
+    var h = '<h1>' + ic('map') + ' Mapa de estatus</h1><p class="muted">Siempre se dicen con número y nombre. Clic en un estatus para ver qué es y en qué fichas aparece.</p><div id="stDetail"></div><div class="phases">';
     phases.forEach(function (p) {
       h += '<div class="phase"><h3 style="background:' + p.color + '">' + esc(p.title) + '</h3><div class="sts">';
       p.list.forEach(function (s) { h += '<button type="button" class="sbtn" data-c="' + s.code + '"><code>' + s.code + '</code> ' + esc(s.name) + '</button>'; });
@@ -482,8 +800,8 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
       var re = new RegExp('(^|[^\\d])' + c + '([^\\d]|$)');
       var where = ORDER.filter(function (o) { return re.test(F[o].text); });
       var d = '<div class="box simple" style="margin-bottom:16px"><div class="box-h" style="font-size:1.05em">' + s.code + ' – ' + esc(s.name) + '</div><p>Fase: <b>' + esc(s.phaseTitle) + '</b>' + (s.note ? ' · ' + esc(s.note) : '') + '</p>';
-      if (s.ficha) d += '<p>Se explica en: <a href="#/f/' + s.ficha + '">' + esc(F[s.ficha].title) + '</a></p>';
-      if (where.length) d += '<p>Aparece en: ' + where.map(function (o) { return '<a href="#/f/' + o + '">' + esc(F[o].title) + '</a>'; }).join(' · ') + '</p>';
+      if (s.ficha) d += '<p>Se explica en: <a href="#/f/' + s.ficha + '" data-pv="f:' + s.ficha + '">' + esc(F[s.ficha].title) + '</a></p>';
+      if (where.length) d += '<p>Aparece en: ' + where.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '">' + esc(F[o].title) + '</a>'; }).join(' · ') + '</p>';
       $('#stDetail').innerHTML = d + '</div>';
     }
     $$('.sbtn').forEach(function (b) { b.onclick = function () { history.replaceState(null, '', '#/mapa/' + b.dataset.c); show(b.dataset.c); }; });
@@ -491,19 +809,19 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
   }
 
   function viewGloss() {
-    var h = '<h1>📖 Glosario</h1><p class="muted">Estas palabras salen subrayadas dentro de las fichas: pasa el mouse para ver qué significan.</p><input id="gf" type="search" placeholder="Filtrar términos…" style="width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit"><dl class="gloss" id="gl" style="margin-top:16px"></dl>';
+    var h = '<h1>' + ic('glossary') + ' Glosario</h1><p class="muted">Estas palabras salen subrayadas dentro de las fichas: pasa el mouse para ver qué significan.</p><input id="gf" type="search" placeholder="Filtrar términos…" style="width:100%;max-width:360px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit"><dl class="gloss" id="gl" style="margin-top:16px"></dl>';
     render('glosario', h);
     function fill(v) {
       var t = norm(v || '');
       $('#gl').innerHTML = DATA.glossary.slice().sort(function (a, b) { return a.term.localeCompare(b.term); })
         .filter(function (g) { return !t || norm(g.term + ' ' + g.def).indexOf(t) >= 0; })
-        .map(function (g) { return '<dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + (g.ficha ? ' <a href="#/f/' + g.ficha + '">Ver ficha →</a>' : '') + '</dd>'; }).join('');
+        .map(function (g) { return '<dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + (g.ficha ? ' <a href="#/f/' + g.ficha + '" data-pv="f:' + g.ficha + '">Ver ficha ' + ic('chevr') + '</a>' : '') + '</dd>'; }).join('');
     }
     $('#gf').oninput = function () { fill(this.value); }; fill('');
   }
 
   function viewNews() {
-    var news = allNews(), h = '<h1>🆕 Novedades</h1><p class="muted">Lo nuevo que se fue aprendiendo, de lo más reciente a lo más viejo.</p><div class="tl">', last = '';
+    var news = allNews(), h = '<h1>' + ic('news') + ' Novedades</h1><p class="muted">Lo nuevo que se fue aprendiendo, de lo más reciente a lo más viejo.</p><div class="tl">', last = '';
     news.forEach(function (n) {
       if (n.date !== last) { h += '<div class="d">' + fmtDate(n.date) + '</div>'; last = n.date; }
       h += '<p>' + n.text + ' — <a href="#/f/' + n.slug + '">' + esc(F[n.slug].title) + '</a>' + (F[n.slug].tickets.length ? ' <small class="muted">(ticket #' + F[n.slug].tickets.map(esc).join(', #') + ')</small>' : '') + '</p>';
