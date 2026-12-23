@@ -311,6 +311,11 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
   };
   function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || IC.referencia) + '</svg>'; }
   function shIc(sh) { return ic(IC[sh.id] ? sh.id : 'referencia'); }
+  // Globito de una ficha: título (nombre de CPA) + explicación breve + traducción sutil
+  function short(t) { t = String(t || ''); return t.length > 120 ? t.slice(0, 117).replace(/\s+\S*$/, '') + '…' : t; }
+  function ftip(f, hint) { return '<b>' + esc(f.title) + '</b>' + esc(short(f.summary)) + (f.es ? '<small>En español: ' + esc(f.es) + '</small>' : '') + (hint ? '<small>' + hint + '</small>' : ''); }
+  function esTip(f) { return f.es ? ' data-tip="' + esc('<b>En español</b>' + esc(f.es)) + '"' : ''; }
+  function fAttr(f, hint) { return ' data-tip="' + esc(ftip(f, hint)) + '"'; }
   [].forEach.call(document.querySelectorAll('i[data-ic]'), function (el) { el.outerHTML = ic(el.getAttribute('data-ic')); });
   var KEY_STORE = 'cpa2lib-key', DONE = 'cpa2lib-done', QUIZ = 'cpa2lib-quiz', THEME = 'cpa2lib-theme', WIDE = 'cpa2lib-wide', POS_KEY = 'cpa2lib-pos';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -453,12 +458,12 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     var b = $('#pBody'); b.innerHTML = r.html; b.scrollTop = 0;
     if (r.enhance) enhance($('.pfb', b) || b, r.slug);
   }
-  function fichaLinks(list) { return list.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '">' + esc(F[o].title) + '</a>'; }).join(' · '); }
+  function fichaLinks(list) { return list.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '"' + fAttr(F[o], 'Clic: se abre al lado, sin salir de aquí') + '>' + esc(F[o].title) + '</a>'; }).join(' · '); }
   function panelContent(it) {
     if (it.k === 'f') {
       var f = F[it.v]; if (!f) return null;
       return { title: f.title, open: '#/f/' + f.slug, slug: f.slug, enhance: true,
-        html: '<p class="muted" style="margin-top:0">' + esc(SH[f.shelf].title) + ' · ' + f.time + ' min</p><h1>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="pfb">' + f.html + '</div>' +
+        html: '<p class="muted" style="margin-top:0">' + esc(SH[f.shelf].title) + ' · ' + f.time + ' min</p><h1' + esTip(f) + '>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="pfb">' + f.html + '</div>' +
           (f.quiz.length ? '<p class="box simple"><a href="#/f/' + f.slug + '" data-go>' + ic('target') + ' Hacer el quiz de esta ficha (' + f.quiz.length + ' preguntas) ' + ic('chevr') + '</a></p>' : '') };
     }
     if (it.k === 's') {
@@ -568,7 +573,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     var next = ORDER.filter(function (s) { return !d[s]; })[0];
     var h = '<div class="hero"><h1>' + esc(DATA.title) + '</h1><p class="muted">' + esc(DATA.subtitle) + '</p>' +
       '<b>Tu avance:</b> ' + all.n + ' de ' + all.t + ' fichas (' + all.p + '%)' + bar(all.p) +
-      (next ? '<a class="next" href="#/f/' + next + '">' + ic('play') + ' <span>Sigue aquí: <b>' + esc(F[next].title) + '</b><br><small class="muted">' + esc(SH[F[next].shelf].title) + ' · ' + F[next].time + ' min</small></span></a>'
+      (next ? '<a class="next" href="#/f/' + next + '"' + fAttr(F[next], 'La siguiente ficha que te falta') + '>' + ic('play') + ' <span>Sigue aquí: <b>' + esc(F[next].title) + '</b><br><small class="muted">' + esc(SH[F[next].shelf].title) + ' · ' + F[next].time + ' min</small></span></a>'
             : '<p class="next">' + ic('done') + ' ¡Completaste todas las fichas! Repasa las <a href="#/novedades">novedades</a>.</p>') + '</div>';
     h += '<h2>Estantes</h2><div class="grid">';
     DATA.shelves.forEach(function (s) {
@@ -591,7 +596,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
 
   function fichaRow(s, i, extra) {
     var f = F[s], ok = done()[s];
-    return '<a class="row' + (ok ? ' ok' : '') + '" href="#/f/' + s + '"><span class="n">' + (ok ? ic('check') : (i + 1)) + '</span><span><b>' + esc(f.title) + '</b> <small class="muted">· ' + f.time + ' min</small><p>' + (extra || esc(f.summary)) + '</p></span></a>';
+    return '<a class="row' + (ok ? ' ok' : '') + '" href="#/f/' + s + '"><span class="n">' + (ok ? ic('check') : (i + 1)) + '</span><span><b' + esTip(f) + '>' + esc(f.title) + '</b> <small class="muted">· ' + f.time + ' min</small><p>' + (extra || esc(f.summary)) + '</p></span></a>';
   }
   function viewShelf(id) {
     var s = SH[id], list = shelfFichas(id), p = pct(list);
@@ -606,7 +611,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     if (f.go) chips += '<a class="chip" href="' + esc(f.go) + '" target="_blank" rel="noopener" data-tip="<b>Abrir en TEST</b>Abre la pantalla real en TEST (cpaplus-sb1) en otra pestaña. Ahí se puede practicar.">' + ic('link') + ' Abrir en TEST</a>';
     if (f.quiz.length) chips += '<button type="button" class="chip" id="toQuiz" data-tip="Baja a las preguntas de repaso. Luego un botón te regresa a donde ibas.">' + ic('target') + ' Quiz · ' + f.quiz.length + '</button>';
     f.tickets.forEach(function (t) { chips += '<a class="chip" href="#/buscar/' + encodeURIComponent(t) + '" data-pv="t:' + esc(t) + '" data-tip="<b>Ticket #' + esc(t) + '</b>Lo aprendido en ese ticket y el link a su ticket-context, en un panel al lado.">' + ic('ticket') + ' Ticket #' + esc(t) + '</a>'; });
-    var h = '<div class="crumbs"><a href="#/">Inicio</a> › <a href="#/estante/' + s.id + '">' + esc(s.title) + '</a></div><article><h1>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="chips">' + chips + '</div><div id="body">' + f.html + '</div>';
+    var h = '<div class="crumbs"><a href="#/">Inicio</a> › <a href="#/estante/' + s.id + '">' + esc(s.title) + '</a></div><article><h1' + esTip(f) + '>' + esc(f.title) + '</h1><p class="muted">' + esc(f.summary) + '</p><div class="chips">' + chips + '</div><div id="body">' + f.html + '</div>';
     if (f.quiz.length) {
       var best = store(QUIZ)[slug];
       h += '<div class="quiz"><h2>' + ic('target') + ' Pon a prueba lo aprendido</h2>' + (best ? '<p class="muted">Tu mejor resultado: ' + best.s + ' de ' + best.t + '</p>' : '');
@@ -619,7 +624,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     }
     h += '<label class="learned" data-tip="Márcalo cuando la entiendas: llena tu barra de avance. Si aciertas todo el quiz se marca solo."><input type="checkbox" id="learned"' + (d[slug] ? ' checked' : '') + '> Ya lo entendí</label></article>';
     var prev = ORDER[i - 1], next = ORDER[i + 1];
-    h += '<div class="pager">' + (prev ? '<a class="btn" href="#/f/' + prev + '">' + ic('chevl') + ' ' + esc(F[prev].title) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/f/' + next + '">' + esc(F[next].title) + ' ' + ic('chevr') + '</a>' : '') + '</div>';
+    h += '<div class="pager">' + (prev ? '<a class="btn" href="#/f/' + prev + '"' + fAttr(F[prev], 'Ficha anterior') + '>' + ic('chevl') + ' ' + esc(F[prev].title) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/f/' + next + '"' + fAttr(F[next], 'Ficha siguiente') + '>' + esc(F[next].title) + ' ' + ic('chevr') + '</a>' : '') + '</div>';
     var rel = ORDER.filter(function (o) { return o !== slug; }).map(function (o) { return { o: o, n: F[o].tags.filter(function (t) { return f.tags.indexOf(t) >= 0; }).length }; })
       .filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
     if (rel.length) { h += '<h3>Relacionadas</h3><div class="list">'; rel.forEach(function (r) { h += fichaRow(r.o, ORDER.indexOf(r.o)); }); h += '</div>'; }
@@ -672,7 +677,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     $$('img[data-src]', rootEl).forEach(img);
     $$('.box', rootEl).forEach(function (b) { var k = Object.keys(BOXTIP).filter(function (x) { return b.classList.contains(x); })[0], h = $('.box-h', b); if (k && h) h.setAttribute('data-tip', BOXTIP[k]); });
     $$('.reto summary', rootEl).forEach(function (s) { s.setAttribute('data-tip', 'Ejercicio corto para practicar. Ábrelo cuando quieras.'); });
-    $$('a[href^="#/f/"]', rootEl).forEach(function (a) { var o = (a.getAttribute('href') || '').replace('#/f/', ''); if (F[o] && !a.hasAttribute('data-go')) a.setAttribute('data-tip', '<b>' + esc(F[o].title) + '</b>' + esc(F[o].summary) + '<small>Clic: se abre al lado, sin salir de aquí</small>'); });
+    $$('a[href^="#/f/"]', rootEl).forEach(function (a) { var o = (a.getAttribute('href') || '').replace('#/f/', ''); if (F[o] && !a.hasAttribute('data-go')) a.setAttribute('data-tip', ftip(F[o], 'Clic: se abre al lado, sin salir de aquí')); });
     var used = {};
     var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
       return n.parentElement.closest('a,code,h1,h2,h3,h4,th,.gl,.st,svg,button,summary,.box-h') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
@@ -760,7 +765,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
     if (tn) return viewTicket(tn);
     var toks = norm(q).split(/\s+/).filter(Boolean);
     var res = DATA.fichas.map(function (f) {
-      var T = norm(f.title), G = norm(f.tags.join(' ')), S = norm(f.summary), X = norm(f.text), sc = 0;
+      var T = norm(f.title + ' ' + (f.es || '')), G = norm(f.tags.join(' ')), S = norm(f.summary), X = norm(f.text), sc = 0;
       for (var i = 0; i < toks.length; i++) {
         var t = toks[i], hit = 0;
         if (T.indexOf(t) >= 0) hit += 6; if (G.indexOf(t) >= 0) hit += 3; if (S.indexOf(t) >= 0) hit += 2; if (X.indexOf(t) >= 0) hit += 1;
@@ -801,7 +806,7 @@ footer{margin-top:40px;font-size:.8em;color:var(--muted)}
       var where = ORDER.filter(function (o) { return re.test(F[o].text); });
       var d = '<div class="box simple" style="margin-bottom:16px"><div class="box-h" style="font-size:1.05em">' + s.code + ' – ' + esc(s.name) + '</div><p>Fase: <b>' + esc(s.phaseTitle) + '</b>' + (s.note ? ' · ' + esc(s.note) : '') + '</p>';
       if (s.ficha) d += '<p>Se explica en: <a href="#/f/' + s.ficha + '" data-pv="f:' + s.ficha + '">' + esc(F[s.ficha].title) + '</a></p>';
-      if (where.length) d += '<p>Aparece en: ' + where.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '">' + esc(F[o].title) + '</a>'; }).join(' · ') + '</p>';
+      if (where.length) d += '<p>Aparece en: ' + where.map(function (o) { return '<a href="#/f/' + o + '" data-pv="f:' + o + '"' + fAttr(F[o], 'Clic: se abre al lado, sin salir de aquí') + '>' + esc(F[o].title) + '</a>'; }).join(' · ') + '</p>';
       $('#stDetail').innerHTML = d + '</div>';
     }
     $$('.sbtn').forEach(function (b) { b.onclick = function () { history.replaceState(null, '', '#/mapa/' + b.dataset.c); show(b.dataset.c); }; });
